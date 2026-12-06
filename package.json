@@ -1,0 +1,15 @@
+{
+  "name": "aegisgrid-edp-lab",
+  "version": "1.0.0",
+  "description": "AegisGrid decoupled incident telemetry & alert system (IT 307/307L Module IV capstone lab)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server/TelemetryBroker.js"
+  },
+  "license": "UNLICENSED"
+}
