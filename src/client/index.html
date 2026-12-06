@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AegisGrid Operator Dashboard</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #111; --bg: #fff; --crit: #8a0000; --warn: #7a4b00; --info: #003f7a; --line: #444; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #f2f2f2; --bg: #121212; --crit: #ff9a9a; --warn: #ffd27a; --info: #9cc9ff; --line: #aaa; }
+    }
+    body { font-family: system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; line-height: 1.5; }
+    main { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+    .skip-link { position: absolute; left: -999px; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem; z-index: 10; }
+    button { min-height: 44px; min-width: 44px; padding: .5rem 1rem; font: inherit; color: var(--fg); background: var(--bg); border: 2px solid var(--line); border-radius: 6px; cursor: pointer; }
+    button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .incident { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; border: 2px solid var(--line); border-left-width: 8px; border-radius: 6px; padding: .5rem .75rem; margin: .5rem 0; }
+    .incident--critical { border-left-color: var(--crit); }
+    .incident--warning { border-left-color: var(--warn); }
+    .incident--info { border-left-color: var(--info); }
+    .incident strong { text-transform: uppercase; }
+    .incident span { flex: 1 1 12rem; overflow-wrap: anywhere; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#alerts">Skip to incident alerts</a>
+  <main>
+    <h1>AegisGrid Operator Dashboard</h1>
+
+    <section aria-labelledby="sim-heading">
+      <h2 id="sim-heading">Simulate sensor events</h2>
+      <div class="controls">
+        <button type="button" id="btn-critical">Trigger critical alert</button>
+        <button type="button" id="btn-warning">Trigger warning alert</button>
+        <button type="button" id="btn-xss">Trigger unsafe-label alert (XSS demo)</button>
+        <button type="button" id="btn-resolve">Resolve oldest incident</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading">Live incident alerts</h2>
+      <div id="alerts"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { AlertStateModel } from './AlertStateModel.js';
+    import { IncidentWidget } from './IncidentWidget.js';
+
+    const model = new AlertStateModel();
+    const widget = new IncidentWidget(model, document.getElementById('alerts'));
+    let counter = 0;
+    const nextId = () => `INC-${String(++counter).padStart(3, '0')}`;
+
+    document.getElementById('btn-critical').addEventListener('click', () =>
+      model.triggerAlert(nextId(), 'critical', 'Water main pressure above safe threshold'));
+    document.getElementById('btn-warning').addEventListener('click', () =>
+      model.triggerAlert(nextId(), 'warning', 'Substation temperature trending high'));
+    document.getElementById('btn-xss').addEventListener('click', () =>
+      model.triggerAlert(nextId(), 'critical', '<img src=x onerror=alert("xss")> Sensor label'));
+    document.getElementById('btn-resolve').addEventListener('click', () => {
+      const [oldest] = model.getActiveAlerts();
+      if (oldest) model.resolveAlert(oldest.incidentId);
+    });
+
+    // Prevent a lapsed listener if the page is torn down.
+    window.addEventListener('pagehide', () => widget.destroy(), { once: true });
+  </script>
+</body>
+</html>
