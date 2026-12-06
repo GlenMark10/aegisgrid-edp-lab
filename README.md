@@ -1,6 +1,6 @@
 # AegisGrid: Decoupled Incident Telemetry & Alert System
 
-![CI](https://github.com/<your-username>/aegisgrid-edp-lab/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/GlenMark10/aegisgrid-edp-lab/actions/workflows/ci.yml/badge.svg)
 
 IT 307 / 307L Event-Driven Programming, Module IV capstone lab.
 Field sensors send telemetry to a Node.js ingestion broker, and an operator dashboard shows live incident alerts. Every layer talks through events, so no component holds a direct reference to another.
@@ -75,7 +75,7 @@ python3 -m http.server 8080 --directory src/client
 ```bash
 git init -b main
 git add README.md package.json .gitignore && git commit -m "chore: scaffold project"
-git remote add origin https://github.com/<your-username>/aegisgrid-edp-lab.git
+git remote add origin https://github.com/GlenMark10/aegisgrid-edp-lab.git
 git push -u origin main
 
 git switch -c feat/custom-events
@@ -94,7 +94,7 @@ git commit -m "test: add async node:test suite and CI workflow"
 git push -u origin feat/async-tests            # open PR -> merge
 ```
 
-Replace `<your-username>` in the badge URL above after creating the repository.
+Replace `GlenMark10` in the badge URL above after creating the repository.
 
 ## Project layout
 
